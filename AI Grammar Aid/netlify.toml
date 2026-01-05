@@ -1,0 +1,23 @@
+[build]
+  # 设置 Functions 所在的文件夹
+  functions = "netlify/functions"
+  # 设置静态网页所在的根目录
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# 关键：将前端 /api/* 的请求转发给后端的 serverless 函数
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# 确保单页应用刷新不报错
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
